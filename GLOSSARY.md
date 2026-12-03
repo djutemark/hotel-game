@@ -3,17 +3,19 @@
 - **Player:** the person playing the game. In game logic and tests, "the player" means the character they control in the game.
 - **Employee:** a person the player employs.
 - **Guest:** a person staying at the hotel.
-- **Walk-in guest:** a guest who arrives without a reservation and asks for an available room.
+- **Walk-in guest:** a guest who arrives without a reservation and asks for an available hotel room.
 - **Reservation:** a booking the player accepts in advance.
 - **Reception desk:** the desk in the lobby. It holds one or more reception stations.
 - **Reception station:** one workplace at the reception desk, where one person serves one guest at a time.
 - **Stationed:** working at a reception station. A reception station serves guests only while someone is stationed there.
 - **Lobby:** where guests wait, in a single queue shared by all reception stations, for a free reception station.
 - **Stay:** a guest's visit from check-in to check-out. Its length is a number of nights, decided by the guest on arrival.
-- **Available room:** a room with no other guest staying in it on any night of the stay. It may or may not be clean.
-- **Room quality:** a room's standard. It determines the room's price per night and can be upgraded.
+- **Room:** a space in the hotel, such as the lobby or a hotel room.
+- **Hotel room:** a room a guest can stay in.
+- **Available hotel room:** a hotel room with no other guest staying in it on any night of the stay. It may or may not be clean.
+- **Room quality:** a room's standard, such as a hotel room's or the lobby's. It can be upgraded. A hotel room's quality determines its price per night.
 - **Hotel stars:** the hotel's official 1–5 star classification.
-- **Quality:** the standard of something a guest can have an impression of, such as a room, the lobby or breakfast.
+- **Quality:** the standard of something a guest can have an impression of, such as a room or breakfast.
 - **Expectation:** the quality a guest expects of something.
 - **Impression:** a guest's reaction to something during their stay. It is good when the quality is above the guest's expectation, neutral when it matches, and bad when it is below.
 - **Review:** a guest's verdict at check-out, summarising their impressions.
@@ -22,6 +24,6 @@
 - **Hotel rating:** the average final score of the hotel's reviews.
 - **Hotel balance:** the money the hotel has.
 - **Cleaning task:** a single cleaning action, such as making the bed or emptying the trash can.
-- **Departure clean:** cleaning a room after its guest has checked out.
-- **Stayover clean:** cleaning a room while its guest is out for the day.
-- **Expected cleaning tasks:** the cleaning tasks a guest expects to have been done when they enter their room. They depend on the room quality and the hotel stars.
+- **Departure clean:** cleaning a hotel room after its guest has checked out.
+- **Stayover clean:** cleaning a hotel room while its guest is out for the day.
+- **Expected cleaning tasks:** the cleaning tasks a guest expects to have been done when they enter their hotel room. They depend on the room quality and the hotel stars.
