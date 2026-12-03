@@ -17,3 +17,10 @@ Feature: Check in guests
     Given Guest Anna wants to stay 3 nights
     When the reception station starts serving Guest Anna
     Then Guest Anna asks for an available room for 3 nights
+
+  Scenario: The player checks in the guest to an available room
+    Given room 101 is available
+    And the reception station is serving Guest Anna
+    When the player picks room 101
+    And the player confirms the check-in
+    Then Guest Anna goes to room 101
