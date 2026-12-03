@@ -5,8 +5,8 @@
 - **Guest:** a person staying at the hotel.
 - **Walk-in guest:** a guest who arrives without a reservation and asks for an available hotel room.
 - **Reservation:** a booking the player accepts in advance.
-- **Reception desk:** the desk in the lobby. It holds one or more reception stations.
-- **Reception station:** one workplace at the reception desk, where one person serves one guest at a time.
+- **Reception desk:** a desk in the lobby. A hotel can have several. It holds one or more reception stations.
+- **Reception station:** one workplace at a reception desk, where one person serves one guest at a time.
 - **Stationed:** working at a reception station. A reception station serves guests only while someone is stationed there.
 - **Lobby:** where guests wait, in a single queue shared by all reception stations, for a free reception station.
 - **Stay:** a guest's visit from check-in to check-out. Its length is a number of nights, decided by the guest on arrival.
