@@ -64,3 +64,9 @@ Feature: Check in guests
     And the player picks room 102
     And the player confirms the check-in
     Then Guest Anna goes to room 102
+
+  Scenario: The player can't pick a room that isn't available
+    Given room 101 is not available
+    And the reception station is serving Guest Anna
+    When the player picks room 101
+    Then the pick is rejected
