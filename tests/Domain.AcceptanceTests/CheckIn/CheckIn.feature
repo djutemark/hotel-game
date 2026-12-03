@@ -55,3 +55,12 @@ Feature: Check in guests
     And the player confirms the check-in
     Then the reception station is serving Guest Ben
     And the lobby queue is empty
+
+  Scenario: The player changes the picked room before confirming
+    Given room 101 is available
+    And room 102 is available
+    And the reception station is serving Guest Anna
+    When the player picks room 101
+    And the player picks room 102
+    And the player confirms the check-in
+    Then Guest Anna goes to room 102
