@@ -12,3 +12,8 @@ Feature: Check in guests
     When the player is stationed at the reception station
     Then the reception station is serving Guest Anna
     And the lobby queue is Guest Ben
+
+  Scenario: The guest asks for an available room when served
+    Given Guest Anna wants to stay 3 nights
+    When the reception station starts serving Guest Anna
+    Then Guest Anna asks for an available room for 3 nights
