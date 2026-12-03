@@ -70,3 +70,12 @@ Feature: Check in guests
     And the reception station is serving Guest Anna
     When the player picks room 101
     Then the pick is rejected
+
+  Scenario: The player leaves the reception station without confirming
+    Given room 101 is available
+    And the player is stationed at the reception station
+    And the reception station is serving Guest Anna
+    When the player picks room 101
+    And the player leaves the reception station
+    Then Guest Anna waits at the reception station
+    And Guest Anna has not checked in
