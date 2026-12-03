@@ -6,3 +6,9 @@ Feature: Check in guests
     When Guest Anna arrives
     And Guest Ben arrives
     Then the lobby queue is Guest Anna, Guest Ben
+
+  Scenario: The next guest goes to the reception station when someone is stationed there
+    Given the lobby queue is Guest Anna, Guest Ben
+    When the player is stationed at the reception station
+    Then the reception station is serving Guest Anna
+    And the lobby queue is Guest Ben

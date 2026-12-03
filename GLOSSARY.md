@@ -1,10 +1,13 @@
 # Glossary
 
+- **Player:** the person playing the game. In game logic and tests, "the player" means the character they control in the game, which can be stationed at a reception station.
+- **Staff:** people the player employs.
 - **Guest:** a person staying at the hotel.
 - **Walk-in guest:** a guest who arrives without a reservation and asks for an available room.
 - **Reservation:** a booking the player accepts in advance.
 - **Reception desk:** the desk in the lobby. It holds one or more reception stations.
 - **Reception station:** one workplace at the reception desk, where one person serves one guest at a time.
+- **Stationed:** working at a reception station. A reception station serves guests only while someone is stationed there.
 - **Lobby:** where guests wait, in a single queue shared by all reception stations, for a free reception station.
 - **Stay:** a guest's visit from check-in to check-out. Its length is a number of nights, decided by the guest on arrival.
 - **Available room:** a room with no other guest staying in it on any night of the stay. It may or may not be clean.
