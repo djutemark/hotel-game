@@ -24,3 +24,12 @@ Feature: Check in guests
     When the player picks room 101
     And the player confirms the check-in
     Then Guest Anna goes to room 101
+
+  Scenario: The guest pays for the stay at check-in
+    Given the hotel balance is 1000
+    And room 101 is available at 100 per night
+    And Guest Anna wants to stay 3 nights
+    And the reception station is serving Guest Anna
+    When the player picks room 101
+    And the player confirms the check-in
+    Then the hotel balance is 1300

@@ -18,6 +18,7 @@
 - **Review category:** an aspect of the stay that a review scores, such as cleanliness or wait time.
 - **Final score:** a review's overall score, made up of its category scores.
 - **Hotel rating:** the average final score of the hotel's reviews.
+- **Hotel balance:** the money the hotel has.
 - **Cleaning task:** a single cleaning action, such as making the bed or emptying the trash can.
 - **Departure clean:** cleaning a room after its guest has checked out.
 - **Stayover clean:** cleaning a room while its guest is out for the day.
