@@ -2,7 +2,7 @@ namespace Domain;
 
 public sealed class Hotel
 {
-    public Hotel(IRoomAvailability roomAvailability, decimal balance, double lobbyQuality)
+    public Hotel(IHotelRoomAvailability roomAvailability, decimal balance, Lobby lobby)
     {
         throw new NotImplementedException();
     }
@@ -11,11 +11,9 @@ public sealed class Hotel
 
     public Lobby Lobby => throw new NotImplementedException();
 
-    public ReceptionStation ReceptionStation => throw new NotImplementedException();
-
     public Player Player => throw new NotImplementedException();
 
-    public void AddRoom(Room room) => throw new NotImplementedException();
+    public void AddHotelRoom(HotelRoom room) => throw new NotImplementedException();
 
     public void Arrive(Guest guest) => throw new NotImplementedException();
 }

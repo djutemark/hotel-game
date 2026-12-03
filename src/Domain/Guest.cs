@@ -11,11 +11,12 @@ public sealed class Guest
 
     public int Nights => throw new NotImplementedException();
 
+    // Doesn't scale: one property per thing a guest can have an expectation of. Revisit when more are added.
     public double LobbyExpectation => throw new NotImplementedException();
 
     public IReadOnlyList<Impression> Impressions => throw new NotImplementedException();
 
     public Stay? Stay => throw new NotImplementedException();
 
-    public Room? HeadingTo => throw new NotImplementedException();
+    public HotelRoom? HeadingTo => throw new NotImplementedException();
 }

@@ -7,8 +7,8 @@ public sealed class CheckInContext
     private const int DefaultNights = 1;
     private const double DefaultQuality = 0.0;
 
-    private readonly FakeRoomAvailability _availability = new();
-    private readonly List<Room> _rooms = [];
+    private readonly FakeHotelRoomAvailability _availability = new();
+    private readonly List<HotelRoom> _rooms = [];
     private readonly Dictionary<string, GuestSetup> _guestSetups = [];
     private readonly Dictionary<string, Guest> _guests = [];
     private decimal _balance;
@@ -19,13 +19,16 @@ public sealed class CheckInContext
 
     public Hotel Hotel => _hotel ??= BuildHotel();
 
+    // The first slice has a single reception station.
+    public ReceptionStation ReceptionStation => Hotel.Lobby.ReceptionDesks.Single().Stations.Single();
+
     public void SetBalance(decimal balance) => Configure(() => _balance = balance);
 
     public void SetLobbyQuality(double quality) => Configure(() => _lobbyQuality = quality);
 
-    public void AddRoom(int number, decimal? pricePerNight = null, bool available = true) => Configure(() =>
+    public void AddHotelRoom(int number, decimal? pricePerNight = null, bool available = true) => Configure(() =>
     {
-        _rooms.Add(new Room(number, pricePerNight ?? DefaultPricePerNight));
+        _rooms.Add(new HotelRoom(number, pricePerNight ?? DefaultPricePerNight));
         if (!available)
         {
             _availability.MarkUnavailable(number);
@@ -76,10 +79,11 @@ public sealed class CheckInContext
 
     private Hotel BuildHotel()
     {
-        var hotel = new Hotel(_availability, _balance, _lobbyQuality);
+        var lobby = new Lobby(_lobbyQuality, [new ReceptionDesk([new ReceptionStation()])]);
+        var hotel = new Hotel(_availability, _balance, lobby);
         foreach (var room in _rooms)
         {
-            hotel.AddRoom(room);
+            hotel.AddHotelRoom(room);
         }
 
         return hotel;

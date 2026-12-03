@@ -1,7 +1,7 @@
 # Glossary
 
 - **Player:** the person playing the game. In game logic and tests, "the player" means the character they control in the game.
-- **Staff:** people the player employs.
+- **Employee:** a person the player employs.
 - **Guest:** a person staying at the hotel.
 - **Walk-in guest:** a guest who arrives without a reservation and asks for an available room.
 - **Reservation:** a booking the player accepts in advance.

@@ -11,13 +11,13 @@ public sealed class CheckInSteps(CheckInContext context)
     public void GivenTheHotelBalanceIs(decimal balance) => context.SetBalance(balance);
 
     [Given("room {int} is available")]
-    public void GivenRoomIsAvailable(int number) => context.AddRoom(number);
+    public void GivenRoomIsAvailable(int number) => context.AddHotelRoom(number);
 
     [Given("room {int} is available at {decimal} per night")]
-    public void GivenRoomIsAvailableAtPerNight(int number, decimal pricePerNight) => context.AddRoom(number, pricePerNight);
+    public void GivenRoomIsAvailableAtPerNight(int number, decimal pricePerNight) => context.AddHotelRoom(number, pricePerNight);
 
     [Given("room {int} is not available")]
-    public void GivenRoomIsNotAvailable(int number) => context.AddRoom(number, available: false);
+    public void GivenRoomIsNotAvailable(int number) => context.AddHotelRoom(number, available: false);
 
     [Given("the lobby has a quality of {double}")]
     public void GivenTheLobbyHasAQualityOf(double quality) => context.SetLobbyQuality(quality);
@@ -29,22 +29,22 @@ public sealed class CheckInSteps(CheckInContext context)
     public void GivenGuestExpectsAQualityOfFromTheLobby(string name, double quality) => context.SetLobbyExpectation(name, quality);
 
     [Given("nobody is stationed at the reception station")]
-    public void GivenNobodyIsStationedAtTheReceptionStation() => Assert.False(Hotel.ReceptionStation.IsStationed);
+    public void GivenNobodyIsStationedAtTheReceptionStation() => Assert.False(context.ReceptionStation.IsStationed);
 
     [Given("the player is stationed at the reception station")]
-    public void GivenThePlayerIsStationedAtTheReceptionStation() => Hotel.Player.TakeReceptionStation();
+    public void GivenThePlayerIsStationedAtTheReceptionStation() => Hotel.Player.TakeReceptionStation(context.ReceptionStation);
 
     [Given("the reception station is serving Guest {word}")]
     [When("the reception station starts serving Guest {word}")]
     public void GivenTheReceptionStationIsServingGuest(string name)
     {
-        if (!Hotel.ReceptionStation.IsStationed)
+        if (!context.ReceptionStation.IsStationed)
         {
-            Hotel.Player.TakeReceptionStation();
+            Hotel.Player.TakeReceptionStation(context.ReceptionStation);
         }
 
         Hotel.Arrive(context.Guest(name));
-        Assert.Same(context.Guest(name), Hotel.ReceptionStation.ServedGuest);
+        Assert.Same(context.Guest(name), context.ReceptionStation.ServedGuest);
     }
 
     [Given(@"^the lobby queue is (Guest .+)$")]
@@ -60,16 +60,16 @@ public sealed class CheckInSteps(CheckInContext context)
     public void WhenGuestArrives(string name) => Hotel.Arrive(context.Guest(name));
 
     [When("the player is stationed at the reception station")]
-    public void WhenThePlayerIsStationedAtTheReceptionStation() => Hotel.Player.TakeReceptionStation();
+    public void WhenThePlayerIsStationedAtTheReceptionStation() => Hotel.Player.TakeReceptionStation(context.ReceptionStation);
 
     [When("the player leaves the reception station")]
     public void WhenThePlayerLeavesTheReceptionStation() => Hotel.Player.LeaveReceptionStation();
 
     [When("the player picks room {int}")]
-    public void WhenThePlayerPicksRoom(int number) => context.LastPickAccepted = Hotel.Player.PickRoom(number);
+    public void WhenThePlayerPicksRoom(int number) => context.LastPickAccepted = context.ReceptionStation.PickHotelRoom(number);
 
     [When("the player confirms the check-in")]
-    public void WhenThePlayerConfirmsTheCheckIn() => Hotel.Player.ConfirmCheckIn();
+    public void WhenThePlayerConfirmsTheCheckIn() => context.ReceptionStation.ConfirmCheckIn();
 
     [Then(@"^the lobby queue is (Guest .+)$")]
     public void ThenTheLobbyQueueIs(string guests) =>
@@ -80,11 +80,11 @@ public sealed class CheckInSteps(CheckInContext context)
 
     [Then("the reception station is serving Guest {word}")]
     public void ThenTheReceptionStationIsServingGuest(string name) =>
-        Assert.Same(context.Guest(name), Hotel.ReceptionStation.ServedGuest);
+        Assert.Same(context.Guest(name), context.ReceptionStation.ServedGuest);
 
     [Then("Guest {word} asks for an available room for {int} nights")]
     public void ThenGuestAsksForAnAvailableRoomForNights(string name, int nights) =>
-        Assert.Equal(new RoomRequest(context.Guest(name), nights), Hotel.ReceptionStation.Request);
+        Assert.Equal(new HotelRoomRequest(context.Guest(name), nights), context.ReceptionStation.Request);
 
     [Then("Guest {word} goes to room {int}")]
     public void ThenGuestGoesToRoom(string name, int number) =>
@@ -99,8 +99,8 @@ public sealed class CheckInSteps(CheckInContext context)
     [Then("Guest {word} waits at the reception station")]
     public void ThenGuestWaitsAtTheReceptionStation(string name)
     {
-        Assert.Same(context.Guest(name), Hotel.ReceptionStation.GuestAtStation);
-        Assert.Null(Hotel.ReceptionStation.ServedGuest);
+        Assert.Same(context.Guest(name), context.ReceptionStation.GuestAtStation);
+        Assert.Null(context.ReceptionStation.ServedGuest);
     }
 
     [Then("Guest {word} has not checked in")]

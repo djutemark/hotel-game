@@ -8,7 +8,11 @@ public sealed class ReceptionStation
 
     public Guest? ServedGuest => throw new NotImplementedException();
 
-    public RoomRequest? Request => throw new NotImplementedException();
+    public HotelRoomRequest? Request => throw new NotImplementedException();
 
-    public Room? PickedRoom => throw new NotImplementedException();
+    public HotelRoom? PickedHotelRoom => throw new NotImplementedException();
+
+    public bool PickHotelRoom(int roomNumber) => throw new NotImplementedException();
+
+    public void ConfirmCheckIn() => throw new NotImplementedException();
 }

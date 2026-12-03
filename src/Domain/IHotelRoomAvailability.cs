@@ -1,7 +1,7 @@
 namespace Domain;
 
 // How availability is derived is #10; check-in only needs the answer.
-public interface IRoomAvailability
+public interface IHotelRoomAvailability
 {
-    bool IsAvailable(Room room, int nights);
+    bool IsAvailable(HotelRoom room, int nights);
 }
