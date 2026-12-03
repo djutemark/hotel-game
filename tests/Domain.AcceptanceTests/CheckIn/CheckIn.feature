@@ -46,3 +46,12 @@ Feature: Check in guests
       | 2.5     | 2.0         | good       |
       | 2.0     | 2.0         | neutral    |
       | 1.5     | 2.0         | bad        |
+
+  Scenario: The next guest goes to the reception station after a check-in
+    Given room 101 is available
+    And the reception station is serving Guest Anna
+    And the lobby queue is Guest Ben
+    When the player picks room 101
+    And the player confirms the check-in
+    Then the reception station is serving Guest Ben
+    And the lobby queue is empty
