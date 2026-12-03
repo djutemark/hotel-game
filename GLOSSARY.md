@@ -13,7 +13,9 @@
 - **Available room:** a room with no other guest staying in it on any night of the stay. It may or may not be clean.
 - **Room quality:** a room's standard. It determines the room's price per night and can be upgraded.
 - **Hotel stars:** the hotel's official 1–5 star classification.
-- **Impression:** a guest's reaction to something during their stay.
+- **Quality:** the standard of something a guest can have an impression of, such as a room, the lobby or breakfast.
+- **Expectation:** the quality a guest expects of something.
+- **Impression:** a guest's reaction to something during their stay. It is good when the quality is above the guest's expectation, neutral when it matches, and bad when it is below.
 - **Review:** a guest's verdict at check-out, summarising their impressions.
 - **Review category:** an aspect of the stay that a review scores, such as cleanliness or wait time.
 - **Final score:** a review's overall score, made up of its category scores.

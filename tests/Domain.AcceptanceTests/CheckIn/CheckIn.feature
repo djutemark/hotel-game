@@ -33,3 +33,16 @@ Feature: Check in guests
     When the player picks room 101
     And the player confirms the check-in
     Then the hotel balance is 1300
+
+  # Provisional: impressions are only good, neutral or bad until the impression model is designed.
+  Scenario Outline: An arriving guest gets an impression of the lobby
+    Given the lobby has a quality of <quality>
+    And Guest Anna expects a quality of <expectation> from the lobby
+    When Guest Anna arrives
+    Then Guest Anna has a <impression> impression of the lobby
+
+    Examples:
+      | quality | expectation | impression |
+      | 2.5     | 2.0         | good       |
+      | 2.0     | 2.0         | neutral    |
+      | 1.5     | 2.0         | bad        |
