@@ -1,5 +1,6 @@
 namespace Domain;
 
+// Likely to become a state machine (LogicBlocks) as the station's states grow.
 public sealed class ReceptionStation
 {
     public bool IsStationed => throw new NotImplementedException();

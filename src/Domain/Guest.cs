@@ -16,6 +16,7 @@ public sealed class Guest
 
     public IReadOnlyList<Impression> Impressions => throw new NotImplementedException();
 
+    // Stay and HeadingTo are likely to become a state machine (LogicBlocks) as the guest's lifecycle grows.
     public Stay? Stay => throw new NotImplementedException();
 
     public HotelRoom? HeadingTo => throw new NotImplementedException();
